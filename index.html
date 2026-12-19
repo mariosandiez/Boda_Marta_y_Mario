@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marta y Mario — Boda 27 de Agosto de 2027</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/fondo.webp" type="image/webp">
+  <link rel="preconnect" href="https://docs.google.com" crossorigin>
+  <link rel="dns-prefetch" href="https://docs.google.com">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+            script: ['"Great Vibes"', 'cursive'],
+          },
+          colors: {
+            forest: {
+              DEFAULT: '#233022',
+              light: '#3d4a38',
+              dark: '#182218',
+            },
+            sage: {
+              light: '#E9EFE6',
+              DEFAULT: '#9DAE95',
+              dark: '#73866B',
+            },
+            sand: {
+              light: '#FAF8F5',
+              DEFAULT: '#EFE8DF',
+              dark: '#D5C7B8',
+            },
+            terracotta: {
+              light: '#D47A63',
+              DEFAULT: '#C06148',
+              dark: '#9e4730',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Textura de papel lino blanco roto */
+    .linen-bg {
+      background-color: #FAF8F5;
+      background-image: 
+        radial-gradient(#E2D7CB 0.75px, transparent 0.75px),
+        radial-gradient(#EFE8DF 0.75px, #FAF8F5 0.75px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* Textura de piedra arena suave */
+    .warm-stone-texture {
+      background-color: #EFE8DF;
+      background-image: 
+        radial-gradient(#D5C7B8 0.8px, transparent 0.8px),
+        radial-gradient(#E5DDD3 0.8px, #EFE8DF 0.8px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+
+    /* Textura arena tostada cálida para RSVP */
+    .sand-texture {
+      background-color: #EAE0D5;
+      background-image: 
+        radial-gradient(#C8B6A2 0.8px, transparent 0.8px),
+        radial-gradient(#DFD2C3 0.8px, #EAE0D5 0.8px);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
+    }
+
+    #inline-invitation-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background-color: #182218;
+    }
+
+    @keyframes spin-vinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spinning {
+      animation: spin-vinyl 2.2s linear infinite;
+    }
+
+    /* Animación continua de notas musicales pequeñas saliendo del reproductor */
+    @keyframes float-note-1 {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translate(-14px, -28px) scale(1.05) rotate(-22deg); opacity: 0; }
+    }
+    @keyframes float-note-2 {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translate(18px, -30px) scale(1.1) rotate(20deg); opacity: 0; }
+    }
+    @keyframes float-note-3 {
+      0% { transform: translate(0, 0) scale(0.45) rotate(0deg); opacity: 0; }
+      25% { opacity: 0.95; }
+      100% { transform: translate(32px, -16px) scale(1) rotate(15deg); opacity: 0; }
+    }
+    @keyframes float-note-4 {
+      0% { transform: translate(0, 0) scale(0.45) rotate(0deg); opacity: 0; }
+      25% { opacity: 0.95; }
+      100% { transform: translate(24px, 22px) scale(0.95) rotate(-15deg); opacity: 0; }
+    }
+    @keyframes float-note-5 {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translate(2px, -34px) scale(1.05) rotate(8deg); opacity: 0; }
+    }
+
+    .music-notes-active .note-1 {
+      animation: float-note-1 1.9s ease-out infinite;
+    }
+    .music-notes-active .note-2 {
+      animation: float-note-2 2.2s ease-out infinite 0.4s;
+    }
+    .music-notes-active .note-3 {
+      animation: float-note-3 2.0s ease-out infinite 0.9s;
+    }
+    .music-notes-active .note-4 {
+      animation: float-note-4 2.3s ease-out infinite 1.3s;
+    }
+    .music-notes-active .note-5 {
+      animation: float-note-5 1.8s ease-out infinite 1.6s;
+    }
+
+    /* Reflejo realista de luz en el vinilo para que se note al girar */
+    .vinyl-grooves {
+      background: conic-gradient(
+        from 0deg,
+        #111111 0deg,
+        #3a3a3a 28deg,
+        #111111 56deg,
+        #111111 150deg,
+        #424242 180deg,
+        #111111 210deg,
+        #111111 305deg,
+        #2e2e2e 335deg,
+        #111111 360deg
+      );
+    }
+
+    /* Aguja de tocadiscos (brazo fonocaptor) que se mueve al reproducir o pausar */
+    .tonearm-base {
+      transform-origin: 18px 4px;
+      transform: rotate(-28deg);
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tonearm-playing {
+      transform: rotate(6deg);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-[#233022] bg-[#233022] overflow-x-hidden selection:bg-[#C06148] selection:text-white">
+
+  <!-- =========================================================================
+       1. PANTALLA EXCLUSIVA DE VÍDEO DE INTRODUCCIÓN
+       ========================================================================= -->
+  <div id="video-intro-section" class="fixed inset-0 w-full h-full bg-[#233022] flex flex-col items-center justify-center p-4 sm:p-8 z-[100] transition-opacity duration-700">
+    <div class="w-full max-w-4xl flex flex-col items-center gap-6">
+      
+      <div class="text-center">
+        <p class="text-[10px] sm:text-xs uppercase tracking-[0.35em] text-[#9DAE95] mb-1">27 de Agosto de 2027</p>
+        <h2 class="font-script text-4xl sm:text-6xl text-[#FAF8F5]">Marta y Mario</h2>
+      </div>
+
+      <!-- Reproductor horizontal 16:9 -->
+      <div id="inline-player-wrapper" class="w-full aspect-[16/9] bg-[#182218] rounded-2xl overflow-hidden shadow-2xl border-2 border-[#9DAE95]/50 relative">
+        <!-- Indicador visual mientras carga el primer fotograma en móvil -->
+        <div id="video-loading-overlay" class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#182218]/75 transition-opacity duration-400">
+          <div class="w-9 h-9 rounded-full border-2 border-[#9DAE95]/40 border-t-[#C06148] animate-spin"></div>
+          <span class="text-[11px] uppercase tracking-[0.25em] text-[#EFE8DF]/90">Cargando vídeo...</span>
+        </div>
+        <video id="inline-invitation-video" poster="video/poster.jpg" playsinline webkit-playsinline preload="metadata" autoplay muted controls>
+          <source src="video/video.mp4" type="video/mp4">
+          <source src="video/video.MOV" type="video/quicktime">
+          <source src="https://lh3.googleusercontent.com/d/1DFbuWiQvR52fyfKvWFvgw9xxeJMCzMAS" type="video/mp4">
+        </video>
+      </div>
+
+      <!-- Botón para pasar a la web -->
+      <button type="button" onclick="finishIntroAndShowWeb()" class="px-8 py-3.5 rounded-full bg-[#C06148] hover:bg-[#9e4730] text-[#FAF8F5] font-serif uppercase tracking-[0.25em] text-xs font-semibold shadow-xl transition cursor-pointer flex items-center gap-2.5 border border-[#FAF8F5]/20">
+        <span>Saltar a la web</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </button>
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       2. MÚSICA DE FONDO (MORAT - APRENDER A QUERERTE)
+       ========================================================================= -->
+  <audio id="bg-music" loop preload="none">
+    <source src="audio/audio2.mp3" type="audio/mpeg">
+    <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-ideals-115.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- REPRODUCTOR DE VINILO FLOTANTE (Misma separación de 10px respecto al borde izquierdo y al panel superior de 68px) -->
+  <div id="music-player-container" class="hidden fixed top-[78px] left-[10px] z-40">
+    <!-- Notas musicales flotantes pequeñas alrededor del disco -->
+    <div id="music-notes-wrapper" class="relative pointer-events-none">
+      <span class="note-1 absolute -top-1 left-2 text-[#C06148] text-xs font-bold opacity-0 select-none drop-shadow">♪</span>
+      <span class="note-2 absolute -top-2 left-8 text-[#FAF8F5] text-[11px] font-bold opacity-0 select-none drop-shadow">♫</span>
+      <span class="note-3 absolute top-1 left-12 text-[#9DAE95] text-xs font-bold opacity-0 select-none drop-shadow">♩</span>
+      <span class="note-4 absolute top-6 left-9 text-[#D47A63] text-[10px] font-bold opacity-0 select-none drop-shadow">♬</span>
+      <span class="note-5 absolute -top-2 left-5 text-[#EFE8DF] text-xs font-bold opacity-0 select-none drop-shadow">♪</span>
+    </div>
+
+    <button type="button" onclick="toggleBackgroundMusic()" class="group flex items-center gap-3 bg-[#233022]/95 hover:bg-[#233022] border border-[#9DAE95]/60 px-3 py-1.5 rounded-full shadow-2xl backdrop-blur-md transition cursor-pointer">
+      <div class="relative flex items-center justify-center w-10 h-9 shrink-0">
+        <!-- Disco con surcos y centro limpio sin bola que estorbe al Play -->
+        <div id="vinyl-record" class="w-9 h-9 rounded-full vinyl-grooves border-2 border-[#9DAE95]/70 shadow-inner flex items-center justify-center relative overflow-hidden">
+          <div class="absolute inset-1 rounded-full border border-white/15 border-dashed pointer-events-none"></div>
+          <div class="absolute inset-2 rounded-full border border-white/10 pointer-events-none"></div>
+          <!-- Galleta central limpia en color terracota -->
+          <div class="w-4 h-4 rounded-full bg-[#C06148] flex items-center justify-center border border-[#FAF8F5]/60 z-10 shadow-md"></div>
+        </div>
+
+        <!-- Icono central de Play / Pausa nítido y sin solapamientos -->
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center z-20">
+          <svg id="vinyl-icon" class="w-2.5 h-2.5 text-[#FAF8F5] drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+
+        <!-- Aguja de tocadiscos (brazo fonocaptor) que se posa en el vinilo al sonar y se aparta al pausar -->
+        <svg id="vinyl-tonearm" class="tonearm-base pointer-events-none absolute -top-0.5 -right-1.5 w-6 h-8 z-30 drop-shadow" viewBox="0 0 24 32" fill="none">
+          <!-- Base de giro del brazo -->
+          <circle cx="18" cy="4" r="3" fill="#D5C7B8" stroke="#233022" stroke-width="1"/>
+          <circle cx="18" cy="4" r="1.2" fill="#C06148"/>
+          <!-- Brazo metálico articulado -->
+          <path d="M18 4 L14 19 L9 24" stroke="#EFE8DF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Cabezal / Cápsula de la aguja -->
+          <rect x="6.5" y="22.5" width="4" height="2.6" rx="0.6" transform="rotate(-35 6.5 22.5)" fill="#C06148" stroke="#FAF8F5" stroke-width="0.6"/>
+        </svg>
+      </div>
+
+      <div class="text-left pr-2">
+        <span class="block text-[8px] uppercase tracking-widest text-[#9DAE95] font-semibold leading-tight">Banda Sonora</span>
+        <span id="music-status-text" class="block text-[11px] font-serif text-[#FAF8F5] tracking-wide leading-tight">Morat • Aprender a Quererte</span>
+      </div>
+    </button>
+  </div>
+
+
+  <!-- =========================================================================
+       3. PÁGINA WEB COMPLETA DE LA BODA
+       ========================================================================= -->
+  <div id="main-wedding-website" class="hidden min-h-screen opacity-0 transition-opacity duration-700 linen-bg">
+
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR (Altura fija de 68px y z-[60] para que el menú desplegable tape la música en móvil) -->
+    <header class="sticky top-0 z-[60] h-[68px] bg-[#FAF8F5]/95 backdrop-blur-md border-b-2 border-[#D5C7B8] px-4 sm:px-8 flex items-center shadow-sm">
+      <div class="w-full max-w-6xl mx-auto flex items-center justify-between">
+        
+        <a href="#inicio" class="font-script text-2xl sm:text-3xl text-[#233022] hover:text-[#C06148] transition">
+          Marta y Mario
+        </a>
+
+        <!-- Menú Desktop -->
+        <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.22em] text-[#233022] font-medium">
+          <a href="#inicio" class="hover:text-[#C06148] transition">Inicio</a>
+          <a href="#ceremonia-fiesta" class="hover:text-[#C06148] transition">Ceremonia &amp; Fiesta</a>
+          <a href="#cronograma" class="hover:text-[#C06148] transition">Horarios</a>
+          <a href="#regalo" class="hover:text-[#C06148] transition">Regalo</a>
+          <a href="#alojamientos" class="hover:text-[#C06148] transition">Alojamientos</a>
+          <a href="#rsvp" class="px-4 py-2 rounded-full bg-[#C06148] text-[#FAF8F5] hover:bg-[#9e4730] font-semibold transition shadow-sm">Confirmar Asistencia</a>
+        </nav>
+
+        <!-- Botón Hamburguesa Móvil -->
+        <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 text-[#233022] focus:outline-none" aria-label="Abrir menú">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menú Móvil Desplegable (z-[70] para quedar por delante del reproductor de música) -->
+      <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-[#FAF8F5] border-b-2 border-[#C06148]/40 shadow-2xl py-6 px-6 flex flex-col gap-4 text-center z-[70]">
+        <a href="#inicio" onclick="toggleMobileMenu()" class="text-xs uppercase tracking-[0.22em] text-[#233022] font-semibold py-2 hover:text-[#C06148]">Inicio</a>
+        <a href="#ceremonia-fiesta" onclick="toggleMobileMenu()" class="text-xs uppercase tracking-[0.22em] text-[#233022] font-semibold py-2 hover:text-[#C06148]">Ceremonia &amp; Fiesta</a>
+        <a href="#cronograma" onclick="toggleMobileMenu()" class="text-xs uppercase tracking-[0.22em] text-[#233022] font-semibold py-2 hover:text-[#C06148]">Horarios</a>
+        <a href="#regalo" onclick="toggleMobileMenu()" class="text-xs uppercase tracking-[0.22em] text-[#233022] font-semibold py-2 hover:text-[#C06148]">Regalo</a>
+        <a href="#alojamientos" onclick="toggleMobileMenu()" class="text-xs uppercase tracking-[0.22em] text-[#233022] font-semibold py-2 hover:text-[#C06148]">Alojamientos</a>
+        <a href="#rsvp" onclick="toggleMobileMenu()" class="text-xs uppercase tracking-[0.22em] text-[#C06148] font-bold py-2">Confirmar Asistencia</a>
+      </div>
+    </header>
+
+    <!-- =========================================================================
+         SECCIÓN HERO (FOTO DE FONDO ORIGINAL A TODO COLOR CUBRIENDO LA PANTALLA)
+         ========================================================================= -->
+    <section id="inicio" class="relative px-4 pt-24 pb-20 sm:py-28 text-center min-h-[92vh] flex flex-col items-center justify-center overflow-hidden bg-stone-900">
+      
+      <div class="absolute inset-0 z-0">
+        <img id="img-fondo-inicio" 
+             src="img/fondo.webp" 
+             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lh3.googleusercontent.com/d/1-ayCOTnm_RH2_hJJluVHv1znFDzhZEAa=w1920';}else{this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1-ayCOTnm_RH2_hJJluVHv1znFDzhZEAa&sz=w1920';}"
+             alt="Marta y Mario Fondo Inicio"
+             decoding="async"
+             class="w-full h-full object-cover object-center">
+        <!-- Velo neutro muy sutil sin tinte verde para mantener la foto original -->
+        <div class="absolute inset-0 bg-black/20"></div>
+      </div>
+
+      <div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-[#FAF8F5] py-6 mt-4">
+        <h1 class="font-script text-6xl sm:text-8xl md:text-9xl text-[#FAF8F5] mb-3 drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
+          Marta y Mario
+        </h1>
+        
+        <p class="font-serif text-2xl sm:text-4xl text-[#EFE8DF] tracking-[0.28em] uppercase mb-3 font-bold drop-shadow-[0_3px_10px_rgba(0,0,0,0.85)]">
+          ¡Nos casamos!
+        </p>
+        
+        <p class="font-serif italic text-xl sm:text-3xl text-[#FAF8F5] mb-8 tracking-wide font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+          y queremos compartir este día contigo
+        </p>
+        
+        <p class="font-sans text-base sm:text-xl uppercase tracking-[0.38em] text-[#FAF8F5] font-bold mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+          27 de Agosto de 2027
+        </p>
+        
+        <p class="font-sans text-sm sm:text-lg uppercase tracking-[0.5em] text-[#EFE8DF] font-bold mb-12 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+          Madrid
+        </p>
+
+        <!-- CUENTA ATRÁS -->
+        <div class="w-full max-w-xl mt-2">
+          <div class="inline-block mb-5">
+            <span class="block text-xs sm:text-sm uppercase tracking-[0.35em] text-[#FAF8F5] font-bold pb-1.5 border-b border-[#FAF8F5]/80 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+              Faltan exactamente
+            </span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
+            <div class="bg-[#233022]/85 backdrop-blur-md p-3.5 sm:p-5 rounded-2xl border-2 border-[#9DAE95]/60 shadow-2xl">
+              <span id="cd-days" class="font-serif text-3xl sm:text-5xl text-[#FAF8F5] font-semibold">000</span>
+              <span class="block text-[10px] sm:text-xs text-[#EFE8DF] uppercase tracking-widest mt-1 font-medium">Días</span>
+            </div>
+            <div class="bg-[#233022]/85 backdrop-blur-md p-3.5 sm:p-5 rounded-2xl border-2 border-[#9DAE95]/60 shadow-2xl">
+              <span id="cd-hours" class="font-serif text-3xl sm:text-5xl text-[#FAF8F5] font-semibold">00</span>
+              <span class="block text-[10px] sm:text-xs text-[#EFE8DF] uppercase tracking-widest mt-1 font-medium">Horas</span>
+            </div>
+            <div class="bg-[#233022]/85 backdrop-blur-md p-3.5 sm:p-5 rounded-2xl border-2 border-[#9DAE95]/60 shadow-2xl">
+              <span id="cd-minutes" class="font-serif text-3xl sm:text-5xl text-[#FAF8F5] font-semibold">00</span>
+              <span class="block text-[10px] sm:text-xs text-[#EFE8DF] uppercase tracking-widest mt-1 font-medium">Minutos</span>
+            </div>
+            <div class="bg-[#233022]/85 backdrop-blur-md p-3.5 sm:p-5 rounded-2xl border-2 border-[#C06148] shadow-2xl">
+              <span id="cd-seconds" class="font-serif text-3xl sm:text-5xl text-[#D47A63] font-semibold">00</span>
+              <span class="block text-[10px] sm:text-xs text-[#EFE8DF] uppercase tracking-widest mt-1 font-medium">Segundos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECCIÓN CEREMONIA Y CELEBRACIÓN (CON TEXTURA ARENA Y MOLDURAS CLÁSICAS)
+         ========================================================================= -->
+    <section id="ceremonia-fiesta" class="py-24 px-4 warm-stone-texture border-y-2 border-[#D5C7B8] relative overflow-hidden">
+      <div class="max-w-6xl mx-auto relative z-10">
+        <div class="text-center mb-16">
+          <span class="text-[#C06148] text-xs tracking-[0.35em] uppercase block mb-2 font-semibold">Dónde &amp; Cuándo</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-[#233022] font-normal">Ceremonia &amp; Celebración</h2>
+          <!-- Divisor editorial clásico -->
+          <div class="flex items-center justify-center gap-4 mt-5">
+            <div class="w-16 sm:w-24 h-px bg-[#9DAE95]"></div>
+            <span class="text-[#C06148] text-sm tracking-widest">❖</span>
+            <div class="w-16 sm:w-24 h-px bg-[#9DAE95]"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-stretch">
+          
+          <!-- 1. IGLESIA (Doble moldura en Salvia y Terracota sobre fondo Blanco Roto) -->
+          <div class="relative bg-[#FAF8F5] rounded-2xl border-2 border-[#9DAE95] p-6 sm:p-10 shadow-md flex flex-col justify-between h-full">
+            <div class="absolute inset-2.5 rounded-xl border border-[#C06148]/35 pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col flex-1">
+              <div class="relative w-full aspect-[18/10] mb-6 rounded-xl overflow-hidden border-2 border-[#E2D7CB] bg-[#EFE8DF] shadow-sm flex items-center justify-center">
+                <img src="https://lh3.googleusercontent.com/d/1lyjxRnr9BdfRCrp-y6rV9Jp-FkAC_urJ=w1000" 
+                     onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1lyjxRnr9BdfRCrp-y6rV9Jp-FkAC_urJ&sz=w1000';"
+                     alt="Parroquia San Francisco de Borja"
+                     loading="lazy"
+                     decoding="async"
+                     class="w-full h-full object-cover object-[center_20%]">
+              </div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-4 py-1.5 rounded-full text-xs uppercase tracking-widest bg-[#7A8B70] border border-[#5F7056] text-[#FAF8F5] font-semibold">17:45 Horas</span>
+                <span class="text-[#C06148] font-serif italic text-lg font-medium">Ceremonia Religiosa</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-[#233022] font-medium mb-1">Parroquia San Francisco de Borja</h3>
+              <p class="text-xs uppercase tracking-[0.2em] text-[#C06148] mb-5 font-semibold">Barrio Salamanca • Madrid</p>
+              <p class="text-sm text-[#3d4a38] leading-relaxed mb-4 font-light">
+                La ceremonia será en la Parroquia San Francisco de Borja.<br>
+                Recomendamos llegar con unos 30 minutos de antelación.
+              </p>
+              <div class="bg-[#EFE8DF]/75 border border-[#D5C7B8] rounded-xl p-3.5 mb-6 flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#233022] text-[#FAF8F5] font-sans font-bold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm border border-[#9DAE95]/60" aria-hidden="true">P</span>
+                <div class="text-xs sm:text-sm text-[#3d4a38] font-light leading-snug">
+                  <p>El aparcamiento más cercano es <strong class="font-semibold text-[#233022]">Parking Serranopark Serrano–Juan Bravo</strong>.</p>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Parking+Serranopark+Serrano+Juan+Bravo+Madrid" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-2 px-3 py-1.5 rounded-lg bg-[#C06148] hover:bg-[#9e4730] text-[#FAF8F5] text-[11px] uppercase tracking-wider font-medium transition shadow-sm">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>Ver parking en Maps</span>
+                  </a>
+                </div>
+              </div>
+              <div class="space-y-3.5 py-5 border-y border-[#D5C7B8] text-sm text-[#233022] font-light mt-auto">
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-[#C06148] mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                  <div>
+                    <span class="font-semibold text-[#233022] block">Dirección:</span>
+                    <span class="text-[#3d4a38]">Calle Serrano 104, Barrio Salamanca, Madrid</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="relative z-10 pt-6">
+              <a href="https://www.google.com/maps/search/?api=1&query=Parroquia+San+Francisco+de+Borja+Calle+Serrano+104+Madrid" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-xl bg-[#233022] hover:bg-[#C06148] text-[#FAF8F5] transition duration-300 flex items-center justify-center gap-2.5 text-xs uppercase tracking-widest font-medium shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>Ver ubicación en Google Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 2. FINCA (Doble moldura en Salvia y Terracota sobre fondo Blanco Roto) -->
+          <div class="relative bg-[#FAF8F5] rounded-2xl border-2 border-[#9DAE95] p-6 sm:p-10 shadow-md flex flex-col justify-between h-full">
+            <div class="absolute inset-2.5 rounded-xl border border-[#C06148]/35 pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col flex-1">
+              <div class="relative w-full aspect-[18/10] mb-6 rounded-xl overflow-hidden border-2 border-[#E2D7CB] bg-[#EFE8DF] shadow-sm flex items-center justify-center">
+                <img src="https://lh3.googleusercontent.com/d/1E3yAkQMplulVhkmvC9jt8yqrD9I1P4xo=w1000" 
+                     onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1E3yAkQMplulVhkmvC9jt8yqrD9I1P4xo&sz=w1000';"
+                     alt="El Soto de Mónico"
+                     loading="lazy"
+                     decoding="async"
+                     class="w-full h-full object-cover">
+              </div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-4 py-1.5 rounded-full text-xs uppercase tracking-widest bg-[#C06148] text-[#FAF8F5] font-semibold">19:45 Horas</span>
+                <span class="text-[#C06148] font-serif italic text-lg font-medium">Cóctel, Banquete &amp; Fiesta</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-[#233022] font-medium mb-1">El Soto de Mónico</h3>
+              <p class="text-xs uppercase tracking-[0.2em] text-[#C06148] mb-5 font-semibold">Los Santos de la Humosa • Madrid</p>
+              <p class="text-sm text-[#3d4a38] leading-relaxed mb-4 font-light">
+                Tras la ceremonia religiosa, nos trasladaremos a la finca El Soto de Mónico, donde celebraremos el cóctel de bienvenida al atardecer y el banquete.
+              </p>
+              <div class="bg-[#EFE8DF]/75 border border-[#D5C7B8] rounded-xl p-3.5 mb-6 flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#233022] text-[#FAF8F5] font-sans font-bold text-sm flex items-center justify-center shrink-0 shadow-sm border border-[#9DAE95]/60" aria-hidden="true">P</span>
+                <p class="text-xs sm:text-sm text-[#3d4a38] font-light leading-snug">
+                  La finca dispone de <strong class="font-semibold text-[#233022]">aparcamiento para los invitados</strong>.
+                </p>
+              </div>
+              <div class="space-y-3.5 py-5 border-y border-[#D5C7B8] text-sm text-[#233022] font-light mt-auto">
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-[#C06148] mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                  <div>
+                    <span class="font-semibold text-[#233022] block">Dirección:</span>
+                    <span class="text-[#3d4a38]">Camino de la Alcarria s/n, 28817 Los Santos de la Humosa, Madrid</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="relative z-10 pt-6">
+              <a href="https://www.google.com/maps/search/?api=1&query=El+Soto+de+Monico+Madrid" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-xl bg-[#233022] hover:bg-[#C06148] text-[#FAF8F5] transition duration-300 flex items-center justify-center gap-2.5 text-xs uppercase tracking-widest font-medium shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>Ver ubicación en Google Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner Servicio de Autobuses con el Autobús Clásico en Círculo Terracota -->
+        <div class="relative mt-12 p-6 sm:p-8 rounded-2xl bg-[#FAF8F5] border-2 border-[#9DAE95] shadow-md flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+          <div class="absolute inset-2 rounded-xl border border-[#C06148]/30 pointer-events-none"></div>
+          <div class="relative z-10 w-20 h-20 rounded-full bg-[#C06148] border-2 border-[#FAF8F5] shadow-md shrink-0 flex items-center justify-center overflow-hidden p-1.5">
+            <!-- Ilustración acuarela del autobús clásico azul en círculo terracota -->
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <circle cx="50" cy="50" r="48" fill="#C06148"/>
+              <ellipse cx="52" cy="76" rx="36" ry="5" fill="#233022" opacity="0.25"/>
+              <path d="M14 44 C14 36, 20 32, 55 30 L78 30 C84 30, 87 35, 87 44 L87 66 C87 69, 85 71, 82 71 L18 71 C15 71, 14 68, 14 65 Z" fill="#6E8FA5" stroke="#2C3E4C" stroke-width="1.8"/>
+              <path d="M18 33 C25 29, 65 27, 81 30 L85 35 L15 38 Z" fill="#9BB7C9" stroke="#2C3E4C" stroke-width="1.4"/>
+              <rect x="17" y="40" width="11" height="12" rx="1.5" fill="#FDF3D8" stroke="#2C3E4C" stroke-width="1.3"/>
+              <rect x="30" y="39" width="12" height="13" rx="1.5" fill="#FDF3D8" stroke="#2C3E4C" stroke-width="1.3"/>
+              <rect x="44" y="38" width="12" height="14" rx="1.5" fill="#FDF3D8" stroke="#2C3E4C" stroke-width="1.3"/>
+              <rect x="58" y="38" width="9" height="26" rx="1.5" fill="#527185" stroke="#2C3E4C" stroke-width="1.3"/>
+              <rect x="60" y="40" width="5" height="11" rx="1" fill="#FDF3D8"/>
+              <rect x="70" y="36" width="14" height="14" rx="2" fill="#FDF3D8" stroke="#2C3E4C" stroke-width="1.4"/>
+              <rect x="75" y="53" width="9" height="11" rx="1" fill="#466070" stroke="#2C3E4C" stroke-width="1.2"/>
+              <line x1="77" y1="53" x2="77" y2="64" stroke="#2C3E4C" stroke-width="1"/>
+              <line x1="80" y1="53" x2="80" y2="64" stroke="#2C3E4C" stroke-width="1"/>
+              <line x1="82" y1="53" x2="82" y2="64" stroke="#2C3E4C" stroke-width="1"/>
+              <circle cx="71" cy="60" r="3" fill="#FFF7D6" stroke="#2C3E4C" stroke-width="1.2"/>
+              <circle cx="86" cy="59" r="2.8" fill="#FFF7D6" stroke="#2C3E4C" stroke-width="1.2"/>
+              <rect x="68" y="66" width="21" height="4" rx="1.5" fill="#B8C9D4" stroke="#2C3E4C" stroke-width="1.2"/>
+              <circle cx="29" cy="70" r="8" fill="#2C3E4C"/>
+              <circle cx="29" cy="70" r="4.5" fill="#E69F45"/>
+              <circle cx="29" cy="70" r="1.8" fill="#2C3E4C"/>
+              <circle cx="53" cy="70" r="9" fill="#2C3E4C"/>
+              <circle cx="53" cy="70" r="5" fill="#E69F45"/>
+              <circle cx="53" cy="70" r="2" fill="#2C3E4C"/>
+            </svg>
+          </div>
+          <div class="relative z-10 flex-1">
+            <h4 class="font-serif text-xl sm:text-2xl font-medium text-[#233022]">Servicio de Autobuses para Invitados</h4>
+            <p class="text-xs sm:text-sm text-[#3d4a38] mt-1.5 font-light leading-relaxed">
+              Al finalizar la ceremonia en la parroquia, saldrán los autobuses con destino a <strong>El Soto de Mónico</strong>. No olvides reservar tu plaza en el formulario que encontrarás más abajo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECCIÓN CRONOGRAMA CON ILUSTRACIONES PERSONALIZADAS A COLOR
+         ========================================================================= -->
+    <section id="cronograma" class="py-24 px-4 max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-[#C06148] text-xs tracking-[0.35em] uppercase block mb-2 font-semibold">Paso a Paso</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-[#233022] font-normal">Cronograma de la Boda</h2>
+        <!-- Divisor editorial clásico -->
+        <div class="flex items-center justify-center gap-4 mt-5">
+          <div class="w-16 sm:w-24 h-px bg-[#9DAE95]"></div>
+          <span class="text-[#C06148] text-sm tracking-widest">❖</span>
+          <div class="w-16 sm:w-24 h-px bg-[#9DAE95]"></div>
+        </div>
+      </div>
+
+      <div class="relative border-l-2 border-[#9DAE95] ml-10 sm:ml-44 space-y-12 py-2">
+        
+        <!-- 17:20 h - Llegada de los Invitados -->
+        <div class="relative pl-12 sm:pl-14">
+          <div class="absolute -left-[25px] top-0 w-12 h-12 rounded-full bg-[#FAF8F5] border-2 border-[#C06148] flex items-center justify-center shadow-md overflow-hidden p-1.5">
+            <svg viewBox="0 0 64 64" class="w-full h-full">
+              <circle cx="32" cy="32" r="30" fill="#F4EDE6"/>
+              <path d="M18 50V28L32 16L46 28V50H18Z" fill="#E6D7C8" stroke="#8C5843" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M26 50V36C26 32.5 38 32.5 38 36V50" fill="#C06148" stroke="#8C5843" stroke-width="1.8"/>
+              <circle cx="32" cy="26" r="4" fill="#9DAE95" stroke="#8C5843" stroke-width="1.6"/>
+              <path d="M32 8V16M28 11H36" stroke="#C06148" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="sm:absolute sm:-left-40 sm:top-2 font-serif text-2xl text-[#C06148] font-semibold block sm:inline">17:20 h</span>
+          <h4 class="font-serif text-2xl sm:text-3xl text-[#233022] font-medium">Llegada de los Invitados</h4>
+          <p class="text-xs text-[#73866B] uppercase tracking-widest mt-1 font-semibold">Parroquia San Francisco de Borja</p>
+          <p class="text-sm text-[#3d4a38] mt-2 font-light">Recepción de familiares y amigos antes de la ceremonia.</p>
+        </div>
+
+        <!-- 17:45 h - Inicio de la Ceremonia -->
+        <div class="relative pl-12 sm:pl-14">
+          <div class="absolute -left-[25px] top-0 w-12 h-12 rounded-full bg-[#FAF8F5] border-2 border-[#C06148] flex items-center justify-center shadow-md overflow-hidden p-1.5">
+            <svg viewBox="0 0 64 64" class="w-full h-full">
+              <circle cx="32" cy="32" r="30" fill="#F4EDE6"/>
+              <path d="M14 44C20 48 44 48 50 44" stroke="#73866B" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="25" cy="35" r="10" fill="none" stroke="#D49B4B" stroke-width="3.2"/>
+              <circle cx="39" cy="35" r="10" fill="none" stroke="#C06148" stroke-width="3.2"/>
+              <polygon points="39,17 43,21 39,25 35,21" fill="#9DAE95" stroke="#5A6B53" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <span class="sm:absolute sm:-left-40 sm:top-2 font-serif text-2xl text-[#C06148] font-semibold block sm:inline">17:45 h</span>
+          <h4 class="font-serif text-2xl sm:text-3xl text-[#233022] font-medium">Inicio de la Ceremonia</h4>
+          <p class="text-xs text-[#73866B] uppercase tracking-widest mt-1 font-semibold">Parroquia San Francisco de Borja</p>
+          <p class="text-sm text-[#3d4a38] mt-2 font-light">Celebración de nuestro matrimonio y el «Sí, quiero».</p>
+        </div>
+
+        <!-- 19:00 h - Salida de Autobuses (Furgoneta clásica verde menta de los novios) -->
+        <div class="relative pl-12 sm:pl-14">
+          <div class="absolute -left-[25px] top-0 w-12 h-12 rounded-full bg-[#FAF8F5] border-2 border-[#C06148] flex items-center justify-center shadow-md overflow-hidden p-1">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <circle cx="50" cy="50" r="48" fill="#EFE8DF"/>
+              <rect x="20" y="72" width="10" height="12" rx="2" fill="#5A5D58"/>
+              <rect x="64" y="72" width="10" height="12" rx="2" fill="#5A5D58"/>
+              <path d="M22 22 C26 14, 68 14, 72 22 L76 42 L76 72 L18 72 L18 42 Z" fill="#B7D1C1" stroke="#4A5750" stroke-width="2"/>
+              <path d="M22 22 C26 14, 68 14, 72 22 L75 39 L19 39 Z" fill="#F2F0E6" stroke="#4A5750" stroke-width="1.8"/>
+              <rect x="17" y="38" width="60" height="5" rx="2" fill="#E39781" stroke="#C06148" stroke-width="1.2"/>
+              <rect x="26" y="22" width="42" height="15" rx="3" fill="#FAF6F0" stroke="#4A5750" stroke-width="1.5"/>
+              <circle cx="39" cy="31" r="6" fill="#3B3735"/>
+              <circle cx="52" cy="31" r="6" fill="#A68B71"/>
+              <path d="M54 28 C66 32, 80 42, 95 45 C92 56, 86 64, 72 62 C62 60, 55 46, 52 33 Z" fill="#FFFFFF" fill-opacity="0.92" stroke="#D1CBC1" stroke-width="1.2"/>
+              <rect x="23" y="56" width="5" height="9" rx="2" fill="#C06148"/>
+              <rect x="36" y="59" width="22" height="9" rx="1.5" fill="#FAF6F0" stroke="#4A5750" stroke-width="1.2"/>
+              <circle cx="47" cy="63.5" r="2.2" fill="#C06148"/>
+              <rect x="16" y="70" width="62" height="5" rx="2.5" fill="#DCE3DC" stroke="#4A5750" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="sm:absolute sm:-left-40 sm:top-2 font-serif text-2xl text-[#C06148] font-semibold block sm:inline">19:00 h</span>
+          <h4 class="font-serif text-2xl sm:text-3xl text-[#233022] font-medium">Salida de Autobuses</h4>
+          <p class="text-xs text-[#73866B] uppercase tracking-widest mt-1 font-semibold">Rumbo a la finca</p>
+          <p class="text-sm text-[#3d4a38] mt-2 font-light">Salida de los autocares privados hacia El Soto de Mónico.</p>
+        </div>
+
+        <!-- 19:45 h - Cóctel de Bienvenida -->
+        <div class="relative pl-12 sm:pl-14">
+          <div class="absolute -left-[25px] top-0 w-12 h-12 rounded-full bg-[#FAF8F5] border-2 border-[#C06148] flex items-center justify-center shadow-md overflow-hidden p-1.5">
+            <svg viewBox="0 0 64 64" class="w-full h-full">
+              <circle cx="32" cy="32" r="30" fill="#F4EDE6"/>
+              <path d="M20 16H30L27 34C26.5 37 23.5 37 23 34L20 16Z" fill="#F3C978" stroke="#8C5843" stroke-width="1.8"/>
+              <line x1="25" y1="36" x2="25" y2="48" stroke="#8C5843" stroke-width="2"/>
+              <line x1="20" y1="48" x2="30" y2="48" stroke="#8C5843" stroke-width="2" stroke-linecap="round"/>
+              <path d="M34 16H44L41 34C40.5 37 37.5 37 37 34L34 16Z" fill="#E39781" stroke="#8C5843" stroke-width="1.8"/>
+              <line x1="39" y1="36" x2="39" y2="48" stroke="#8C5843" stroke-width="2"/>
+              <line x1="34" y1="48" x2="44" y2="48" stroke="#8C5843" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="32" cy="11" r="2" fill="#C06148"/>
+            </svg>
+          </div>
+          <span class="sm:absolute sm:-left-40 sm:top-2 font-serif text-2xl text-[#C06148] font-semibold block sm:inline">19:45 h</span>
+          <h4 class="font-serif text-2xl sm:text-3xl text-[#233022] font-medium">Cóctel de Bienvenida</h4>
+          <p class="text-xs text-[#73866B] uppercase tracking-widest mt-1 font-semibold">Jardines de El Soto de Mónico</p>
+          <p class="text-sm text-[#3d4a38] mt-2 font-light">Gastronomía, brindis al atardecer y música en directo.</p>
+        </div>
+
+        <!-- 21:45 h - Cena / Banquete -->
+        <div class="relative pl-12 sm:pl-14">
+          <div class="absolute -left-[25px] top-0 w-12 h-12 rounded-full bg-[#FAF8F5] border-2 border-[#C06148] flex items-center justify-center shadow-md overflow-hidden p-1.5">
+            <svg viewBox="0 0 64 64" class="w-full h-full">
+              <circle cx="32" cy="32" r="30" fill="#F4EDE6"/>
+              <path d="M14 42C14 29 22 22 32 22C42 22 50 29 50 42H14Z" fill="#9DAE95" stroke="#233022" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="32" cy="18" r="3.5" fill="#C06148" stroke="#233022" stroke-width="1.8"/>
+              <rect x="10" y="42" width="44" height="4" rx="2" fill="#C06148"/>
+            </svg>
+          </div>
+          <span class="sm:absolute sm:-left-40 sm:top-2 font-serif text-2xl text-[#C06148] font-semibold block sm:inline">21:45 h</span>
+          <h4 class="font-serif text-2xl sm:text-3xl text-[#233022] font-medium">Cena</h4>
+          <p class="text-xs text-[#73866B] uppercase tracking-widest mt-1 font-semibold">Salón Principal • El Soto de Mónico</p>
+          <p class="text-sm text-[#3d4a38] mt-2 font-light">Banquete nupcial y celebración junto a todos vosotros.</p>
+        </div>
+
+        <!-- 03:45 h - Fin de Fiesta -->
+        <div class="relative pl-12 sm:pl-14">
+          <div class="absolute -left-[25px] top-0 w-12 h-12 rounded-full bg-[#233022] border-2 border-[#C06148] flex items-center justify-center shadow-md overflow-hidden p-1.5">
+            <svg viewBox="0 0 64 64" class="w-full h-full">
+              <circle cx="32" cy="32" r="30" fill="#233022"/>
+              <path d="M38 42C29 42 22 35 22 26C22 21 24 17 28 14C19 16 13 24 13 33C13 44 22 52 33 52C41 52 48 47 50 39C47 41 42 42 38 42Z" fill="#F3C978"/>
+              <circle cx="44" cy="20" r="2.2" fill="#E39781"/>
+              <circle cx="34" cy="27" r="1.5" fill="#FAF8F5"/>
+              <circle cx="47" cy="31" r="1.8" fill="#9DAE95"/>
+            </svg>
+          </div>
+          <span class="sm:absolute sm:-left-40 sm:top-2 font-serif text-2xl text-[#C06148] font-semibold block sm:inline">03:45 h</span>
+          <h4 class="font-serif text-2xl sm:text-3xl text-[#233022] font-medium">Fin de Fiesta</h4>
+          <p class="text-xs text-[#73866B] uppercase tracking-widest mt-1 font-semibold">Despedida</p>
+          <p class="text-sm text-[#3d4a38] mt-2 font-light">Regreso de autobuses a Madrid tras una noche mágica.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECCIÓN RSVP (GOOGLE FORMS INTEGRADO CON TEXTURA ARENA)
+         ========================================================================= -->
+    <section id="rsvp" class="relative py-24 px-4 sand-texture border-t-2 border-[#C8B6A2] overflow-hidden">
+      <div class="max-w-3xl mx-auto relative z-10">
+        <div class="text-center mb-12">
+          <span class="text-[#C06148] text-xs tracking-[0.35em] uppercase block mb-2 font-semibold">R. S. V. P.</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-[#233022] font-normal">Confirmación de Asistencia</h2>
+          <p class="text-[#3d4a38] text-base sm:text-lg mt-3 font-serif italic">
+            Por favor, confírmanos tu asistencia.<br>
+            <strong class="text-[#233022] not-italic text-xs sm:text-sm uppercase tracking-wider inline-block mt-2 bg-[#FAF8F5] px-4 py-1.5 rounded-full border border-[#C06148]/50 shadow-sm">Nota: Todos los invitados deben rellenar el formulario de forma individual</strong>
+          </p>
+          <!-- Divisor editorial clásico -->
+          <div class="flex items-center justify-center gap-4 mt-5">
+            <div class="w-16 sm:w-24 h-px bg-[#73866B]"></div>
+            <span class="text-[#C06148] text-sm tracking-widest">❖</span>
+            <div class="w-16 sm:w-24 h-px bg-[#73866B]"></div>
+          </div>
+        </div>
+
+        <!-- Tarjeta del formulario con doble moldura arquitectónica -->
+        <div class="relative bg-[#FAF8F5] p-4 sm:p-8 rounded-2xl shadow-xl border-2 border-[#9DAE95]">
+          <div class="absolute inset-2.5 rounded-xl border border-[#C06148]/45 pointer-events-none"></div>
+          <div class="relative z-10 w-full h-[820px] sm:h-[780px] rounded-xl border border-[#D5C7B8] bg-white overflow-hidden">
+            <div id="rsvp-loading-overlay" class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#FAF8F5]/95 transition-opacity duration-400">
+              <div class="w-8 h-8 rounded-full border-2 border-[#9DAE95]/50 border-t-[#C06148] animate-spin"></div>
+              <span class="text-xs uppercase tracking-[0.22em] text-[#3d4a38]">Cargando formulario...</span>
+            </div>
+            <iframe 
+              id="rsvp-iframe"
+              data-src="https://docs.google.com/forms/d/e/1FAIpQLSfd8suAvWs8GNsMO2Qmw7c9LUx9ELN7-8TlNquB0JBW_Foncg/viewform?embedded=true" 
+              title="Formulario de Confirmación de Asistencia"
+              class="w-full h-full bg-white"
+              frameborder="0" 
+              marginheight="0" 
+              marginwidth="0">
+              Cargando formulario...
+            </iframe>
+          </div>
+          <p class="relative z-10 text-center mt-4 text-xs text-[#3d4a38] font-light">
+            ¿No se carga correctamente?
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfd8suAvWs8GNsMO2Qmw7c9LUx9ELN7-8TlNquB0JBW_Foncg/viewform" target="_blank" rel="noopener noreferrer" class="text-[#C06148] hover:text-[#9e4730] font-semibold underline underline-offset-2 transition">
+              Abrir formulario en una pestaña nueva
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECCIÓN REGALO (GLOBO TERRÁQUEO LIMPIO SIN ISLAS PEQUEÑAS NI SOLAPAMIENTOS)
+         ========================================================================= -->
+    <section id="regalo" class="py-24 px-4 linen-bg border-t-2 border-[#E2D7CB]">
+      <div class="max-w-3xl mx-auto">
+        
+        <div class="relative warm-stone-texture rounded-2xl border-2 border-[#9DAE95] p-6 sm:p-12 shadow-lg text-center overflow-hidden">
+          <!-- Moldura interior fina en terracota -->
+          <div class="absolute inset-3 sm:inset-4 rounded-xl border border-[#C06148]/45 pointer-events-none"></div>
+
+          <!-- Icono de Globo Terráqueo Cartográfico Limpio (Sin islas pequeñas ni solapamientos) -->
+          <div class="relative z-10 w-24 h-24 mx-auto mb-6 rounded-full bg-[#FAF8F5] border-2 border-[#C06148] flex items-center justify-center shadow-md p-2">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <defs>
+                <clipPath id="earth-sphere">
+                  <circle cx="50" cy="50" r="44"/>
+                </clipPath>
+              </defs>
+
+              <!-- Océano, paralelos y meridianos suaves -->
+              <g clip-path="url(#earth-sphere)">
+                <circle cx="50" cy="50" r="44" fill="#F2ECE4"/>
+                <!-- Paralelos -->
+                <line x1="6" y1="28" x2="94" y2="28" stroke="#D5C7B8" stroke-width="0.8" stroke-dasharray="2 2"/>
+                <line x1="6" y1="50" x2="94" y2="50" stroke="#C8B6A2" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+                <line x1="6" y1="72" x2="94" y2="72" stroke="#D5C7B8" stroke-width="0.8" stroke-dasharray="2 2"/>
+                <!-- Meridianos -->
+                <ellipse cx="50" cy="50" rx="22" ry="44" fill="none" stroke="#D5C7B8" stroke-width="0.8" stroke-dasharray="2 2"/>
+                <line x1="50" y1="6" x2="50" y2="94" stroke="#D5C7B8" stroke-width="0.8" stroke-dasharray="2 2"/>
+
+                <!-- 1. Continente Americano en un solo trazo limpio (Norteamérica + Centroamérica + Sudamérica) -->
+                <path d="M9 22 C13 15, 22 14, 30 16 L34 21 L31 26 L35 29 L31 35 L27 39 L23 38 L20 41 L23 46 L27 49 L32 50 L38 55 L42 61 L39 70 L34 79 L31 87 L28 84 L27 74 L24 64 L25 54 L23 50 L18 46 L14 39 L12 31 Z" 
+                      fill="#7A8B70" stroke="#4F5E46" stroke-width="0.9" stroke-linejoin="round"/>
+
+                <!-- 2. Eurasia en un solo trazo limpio (Europa + Asia, separada claramente de África) -->
+                <path d="M47 35 L47 30 L51 28 L54 22 L59 17 L68 15 L80 17 L92 24 L93 43 L85 48 L81 42 L75 41 L71 46 L66 41 L64 36 L60 35 L58 39 L55 35 L51 37 Z" 
+                      fill="#7A8B70" stroke="#4F5E46" stroke-width="0.9" stroke-linejoin="round"/>
+
+                <!-- 3. Continente Africano limpio y separado por el Mediterráneo y el Mar Rojo -->
+                <path d="M46 43 L55 42 L62 44 L67 51 L70 56 L66 65 L63 75 L58 83 L54 81 L52 71 L50 61 L44 57 L42 50 Z" 
+                      fill="#7A8B70" stroke="#4F5E46" stroke-width="0.9" stroke-linejoin="round"/>
+              </g>
+
+              <!-- Doble aro cartográfico exterior en terracota y salvia -->
+              <circle cx="50" cy="50" r="44" fill="none" stroke="#C06148" stroke-width="2.2"/>
+              <circle cx="50" cy="50" r="47" fill="none" stroke="#9DAE95" stroke-width="0.9"/>
+            </svg>
+          </div>
+
+          <span class="relative z-10 text-[#C06148] text-xs tracking-[0.35em] uppercase block mb-2 font-semibold">Nuestro Viaje</span>
+          <h2 class="relative z-10 font-serif text-3xl sm:text-4xl text-[#233022] font-normal mb-4">El mejor regalo es vuestra presencia</h2>
+          
+          <!-- Divisor editorial clásico -->
+          <div class="relative z-10 flex items-center justify-center gap-4 mb-6">
+            <div class="w-16 sm:w-24 h-px bg-[#9DAE95]"></div>
+            <span class="text-[#C06148] text-sm tracking-widest">❖</span>
+            <div class="w-16 sm:w-24 h-px bg-[#9DAE95]"></div>
+          </div>
+
+          <p class="relative z-10 text-[#3d4a38] text-sm sm:text-base font-light leading-relaxed mb-10 max-w-lg mx-auto">
+            Pero si deseáis tener un detalle con nosotros para ayudarnos con nuestra nueva etapa y el viaje de novios, os dejamos nuestro número de cuenta. ¡Mil gracias!
+          </p>
+          
+          <div class="relative z-10 bg-[#FAF8F5] p-6 sm:p-8 rounded-2xl border-2 border-[#C8B6A2] shadow-sm max-w-lg mx-auto">
+            <p class="font-serif text-xl sm:text-2xl text-[#233022] font-medium mb-1">Marta García-Yañez Cisneros y Mario Sánchez Diez</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6">
+              <code class="font-mono text-sm sm:text-base text-[#233022] bg-[#EFE8DF] px-4 py-3 rounded-lg border border-[#C8B6A2] tracking-wide select-all">ES16 0049 0162 7024 1123 1244</code>
+              <button type="button" onclick="copyBankAccount()" class="px-6 py-3 rounded-xl bg-[#233022] hover:bg-[#C06148] text-[#FAF8F5] text-xs uppercase tracking-wider font-medium transition cursor-pointer shadow-sm w-full sm:w-auto">
+                Copiar
+              </button>
+            </div>
+            <p id="copy-feedback" class="text-xs text-[#C06148] mt-3 opacity-0 transition-opacity font-semibold h-4">¡Copiado sin espacios en el portapapeles!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECCIÓN ALOJAMIENTOS RECOMENDADOS
+         ========================================================================= -->
+    <section id="alojamientos" class="py-24 px-4 warm-stone-texture border-t-2 border-[#D5C7B8]">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-[#C06148] text-xs tracking-[0.35em] uppercase block mb-2 font-semibold">Para descansar</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-[#233022] font-normal">Alojamientos Recomendados</h2>
+          <p class="text-[#3d4a38] text-sm mt-4 font-light max-w-2xl mx-auto">
+            Os recomendamos estos hoteles ubicados a pocos minutos de los lugares de celebración.
+          </p>
+          <!-- Divisor editorial clásico -->
+          <div class="flex items-center justify-center gap-4 mt-5">
+            <div class="w-16 sm:w-24 h-px bg-[#9DAE95]"></div>
+            <span class="text-[#C06148] text-sm tracking-widest">❖</span>
+            <div class="w-16 sm:w-24 h-px bg-[#9DAE95]"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="relative bg-[#FAF8F5] p-7 rounded-2xl border-2 border-[#9DAE95] shadow-sm flex flex-col justify-between hover:border-[#C06148] hover:shadow-md transition">
+            <div class="absolute inset-2 rounded-xl border border-[#C06148]/30 pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex items-center gap-1 mb-2 text-[#C06148]">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <h3 class="font-serif text-xl text-[#233022] font-medium mb-4">Hotel DoubleTree by Hilton Príncipe de Vergara</h3>
+            </div>
+            <a href="https://maps.google.com/?q=Hotel+DoubleTree+by+Hilton+Principe+de+Vergara+Madrid" target="_blank" rel="noopener noreferrer" class="relative z-10 inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#233022] hover:bg-[#C06148] text-[#FAF8F5] text-xs uppercase tracking-wider font-medium transition">Ver en Mapa</a>
+          </div>
+
+          <div class="relative bg-[#FAF8F5] p-7 rounded-2xl border-2 border-[#9DAE95] shadow-sm flex flex-col justify-between hover:border-[#C06148] hover:shadow-md transition">
+            <div class="absolute inset-2 rounded-xl border border-[#C06148]/30 pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex items-center gap-1 mb-2 text-[#C06148]">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <h3 class="font-serif text-xl text-[#233022] font-medium mb-4">Hotel Serrano Royal</h3>
+            </div>
+            <a href="https://maps.app.goo.gl/tmf8pVxsXFyYWyTu7?g_st=ic" target="_blank" rel="noopener noreferrer" class="relative z-10 inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#233022] hover:bg-[#C06148] text-[#FAF8F5] text-xs uppercase tracking-wider font-medium transition">Ver en Mapa</a>
+          </div>
+
+          <div class="relative bg-[#FAF8F5] p-7 rounded-2xl border-2 border-[#9DAE95] shadow-sm flex flex-col justify-between hover:border-[#C06148] hover:shadow-md transition">
+            <div class="absolute inset-2 rounded-xl border border-[#C06148]/30 pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex items-center gap-1 mb-2 text-[#C06148]">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <h3 class="font-serif text-xl text-[#233022] font-medium mb-4">Hotel Suites Barrio de Salamanca</h3>
+            </div>
+            <a href="https://maps.google.com/?q=Hotel+Suites+Barrio+de+Salamanca+Madrid" target="_blank" rel="noopener noreferrer" class="relative z-10 inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#233022] hover:bg-[#C06148] text-[#FAF8F5] text-xs uppercase tracking-wider font-medium transition">Ver en Mapa</a>
+          </div>
+
+          <div class="relative bg-[#FAF8F5] p-7 rounded-2xl border-2 border-[#9DAE95] shadow-sm flex flex-col justify-between hover:border-[#C06148] hover:shadow-md transition">
+            <div class="absolute inset-2 rounded-xl border border-[#C06148]/30 pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex items-center gap-1 mb-2 text-[#C06148]">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <h3 class="font-serif text-xl text-[#233022] font-medium mb-4">Hotel NH Madrid Balboa</h3>
+            </div>
+            <a href="https://maps.google.com/?q=Hotel+NH+Madrid+Balboa" target="_blank" rel="noopener noreferrer" class="relative z-10 inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#233022] hover:bg-[#C06148] text-[#FAF8F5] text-xs uppercase tracking-wider font-medium transition">Ver en Mapa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA (SIN SELLO M&M) -->
+    <footer class="py-16 px-4 bg-[#233022] text-[#EFE8DF] text-center border-t-2 border-[#9DAE95]/40">
+      <div class="max-w-md mx-auto space-y-3">
+        <span class="font-script text-3xl sm:text-4xl text-[#FAF8F5] block">Marta y Mario</span>
+        <p class="font-serif italic text-base text-[#9DAE95]">27 de Agosto de 2027 • Madrid</p>
+        <div class="w-12 h-0.5 bg-[#C06148] mx-auto my-3"></div>
+        <p class="text-[11px] uppercase tracking-[0.25em] text-[#EFE8DF]/80 font-light">
+          Parroquia San Francisco de Borja • El Soto de Mónico
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const videoElem = document.getElementById('inline-invitation-video');
+    const mainWebsite = document.getElementById('main-wedding-website');
+    const introSection = document.getElementById('video-intro-section');
+    const musicPlayerContainer = document.getElementById('music-player-container');
+    const bgMusic = document.getElementById('bg-music');
+    const vinylRecord = document.getElementById('vinyl-record');
+    const vinylIcon = document.getElementById('vinyl-icon');
+    const vinylTonearm = document.getElementById('vinyl-tonearm');
+    const musicStatusText = document.getElementById('music-status-text');
+    const musicNotesWrapper = document.getElementById('music-notes-wrapper');
+
+    let isMusicPlaying = false;
+
+    function setMusicVisualState(playing) {
+      isMusicPlaying = playing;
+      if (playing) {
+        if (vinylRecord) vinylRecord.classList.add('vinyl-spinning');
+        if (vinylTonearm) vinylTonearm.classList.add('tonearm-playing');
+        if (musicNotesWrapper) musicNotesWrapper.classList.add('music-notes-active');
+        if (vinylIcon) vinylIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+        if (musicStatusText) musicStatusText.textContent = "Morat • Aprender a Quererte";
+      } else {
+        if (vinylRecord) vinylRecord.classList.remove('vinyl-spinning');
+        if (vinylTonearm) vinylTonearm.classList.remove('tonearm-playing');
+        if (musicNotesWrapper) musicNotesWrapper.classList.remove('music-notes-active');
+        if (vinylIcon) vinylIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        if (musicStatusText) musicStatusText.textContent = "Música en pausa";
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        window.scrollTo(0, 0);
+      } catch (e) {}
+      initWeddingCountdown();
+    });
+
+    const videoLoadingOverlay = document.getElementById('video-loading-overlay');
+    function hideVideoLoader() {
+      if (videoLoadingOverlay) {
+        videoLoadingOverlay.classList.add('opacity-0');
+        setTimeout(() => {
+          videoLoadingOverlay.style.display = 'none';
+        }, 400);
+      }
+    }
+
+    function loadRsvpForm() {
+      const rsvpIframe = document.getElementById('rsvp-iframe');
+      if (rsvpIframe && !rsvpIframe.src && rsvpIframe.dataset.src) {
+        const rsvpOverlay = document.getElementById('rsvp-loading-overlay');
+        rsvpIframe.addEventListener('load', () => {
+          if (rsvpOverlay) {
+            rsvpOverlay.classList.add('opacity-0');
+            setTimeout(() => { rsvpOverlay.style.display = 'none'; }, 400);
+          }
+        }, { once: true });
+        rsvpIframe.src = rsvpIframe.dataset.src;
+      }
+    }
+
+    if (videoElem) {
+      if (videoElem.readyState >= 2) {
+        hideVideoLoader();
+      } else {
+        videoElem.addEventListener('loadeddata', hideVideoLoader, { once: true });
+        videoElem.addEventListener('canplay', hideVideoLoader, { once: true });
+        videoElem.addEventListener('playing', hideVideoLoader, { once: true });
+        videoElem.addEventListener('play', hideVideoLoader, { once: true });
+        videoElem.addEventListener('error', hideVideoLoader, { once: true });
+      }
+      // En cuanto el vídeo está listo para reproducirse sin cortes, precargamos el formulario en segundo plano
+      videoElem.addEventListener('canplaythrough', loadRsvpForm, { once: true });
+      videoElem.addEventListener('ended', () => {
+        window.finishIntroAndShowWeb();
+      });
+    }
+
+    window.finishIntroAndShowWeb = function() {
+      try {
+        if (videoElem) videoElem.pause();
+      } catch (e) {}
+      
+      // Mostrar la web y el reproductor de música
+      if (mainWebsite) {
+        mainWebsite.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          mainWebsite.classList.remove('opacity-0');
+          mainWebsite.classList.add('opacity-100');
+        });
+      }
+      if (musicPlayerContainer) {
+        musicPlayerContainer.classList.remove('hidden');
+      }
+
+      // Asegurar que el formulario de Google Forms empiece a cargarse al entrar en la web
+      loadRsvpForm();
+
+      // Ocultar pantalla exclusiva de vídeo
+      if (introSection) {
+        introSection.style.opacity = '0';
+        setTimeout(() => { 
+          introSection.style.display = 'none';
+        }, 700);
+      }
+      try {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+
+      // Iniciar la música al entrar en la web
+      if (bgMusic && !isMusicPlaying) {
+        try {
+          bgMusic.volume = 0.8;
+          const playPromise = bgMusic.play();
+          if (playPromise !== undefined) {
+            playPromise.then(() => {
+              setMusicVisualState(true);
+            }).catch(() => {
+              setMusicVisualState(false);
+            });
+          }
+        } catch (e) {
+          setMusicVisualState(false);
+        }
+      }
+    };
+
+    window.toggleBackgroundMusic = function() {
+      if (!bgMusic) return;
+      try {
+        if (isMusicPlaying) {
+          bgMusic.pause();
+          setMusicVisualState(false);
+        } else {
+          bgMusic.volume = 0.8;
+          const playPromise = bgMusic.play();
+          if (playPromise !== undefined) {
+            playPromise.then(() => {
+              setMusicVisualState(true);
+            }).catch(() => {
+              setMusicVisualState(false);
+            });
+          }
+        }
+      } catch (e) {}
+    };
+
+    window.copyBankAccount = function() {
+      const ibanClean = "ES1600490162702411231244";
+      const showFeedback = () => {
+        const feedback = document.getElementById('copy-feedback');
+        if (feedback) {
+          feedback.classList.remove('opacity-0');
+          setTimeout(() => feedback.classList.add('opacity-0'), 2000);
+        }
+      };
+      try {
+        const t = document.createElement('textarea');
+        t.value = ibanClean;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        document.body.removeChild(t);
+        showFeedback();
+      } catch (e) {}
+    };
+
+    window.toggleMobileMenu = function() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    };
+
+    // Cuenta atrás apuntando a las 17:45 del 27 de agosto de 2027
+    function initWeddingCountdown() {
+      const targetDate = new Date('2027-08-27T17:45:00+02:00').getTime();
+      const updateTimer = () => {
+        const diff = targetDate - new Date().getTime();
+        const d = document.getElementById('cd-days');
+        const h = document.getElementById('cd-hours');
+        const m = document.getElementById('cd-minutes');
+        const s = document.getElementById('cd-seconds');
+        if (diff <= 0) {
+          if (d) d.textContent = "0";
+          if (h) h.textContent = "00";
+          if (m) m.textContent = "00";
+          if (s) s.textContent = "00";
+          return;
+        }
+        if (d) d.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24)));
+        if (h) h.textContent = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+        if (m) m.textContent = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+        if (s) s.textContent = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+      };
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+  </script>
+</body>
+</html>
